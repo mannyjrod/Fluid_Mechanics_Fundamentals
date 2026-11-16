@@ -58,7 +58,33 @@ fprintf('Weak shock angle = %.2f deg\n', betaWeak); %[output:195dc2bb]
 fprintf('Strong shock angle = %.2f deg\n', betaStrong); %[output:354969cb]
 %%
 %[text] The weak shock angle of $\\beta = 28.91\\degree$ is expected for this ramp.
-%[text] 
+%[text] Since the Mach angle $\\mu$,
+%[text] $\\mu = sin^{-1} \\frac{1}{M} = 25.77 \\degree$
+%[text] is a characteristic angle associated with the Mach number, which acts as a "physical limit", this makes the $4\\degree$ compression turn the physically probable solution of the two.
+%%
+%[text] #### Pressure Calculations
+%[text] <u>Static pressure increase</u>:
+%[text] The velocity component normal to the shock has an upstream Mach \#, $M\_{1n}$:
+%[text] $M\_{1n} = M\_1 \\sin \\beta = 1.1$
+%[text] Applying the normal-shock pressure ratio relation \[1\]:
+%[text] $\\frac{p\_2}{p\_1} = 1 + \\frac{2 \\gamma}{\\gamma + 1} (M\_{1n}^2 - 1) \\qquad (2.48a)$
+%[text:table]{"ignoreHeader":true}
+%[text] | $\\frac{p\_2}{p\_1} = 1.28$ |
+%[text] | --- |
+%[text:table]
+%[text] The static pressure jump across the shock is 1.28 times that of the upstream static pressure.
+%%
+%[text] <u>Total pressure change</u>:
+%[text] The downstream normal Mach \# from the normal-shock relation \[1\]:
+%[text] $\\\[ M\_{2n}^2= \\frac{1+\\frac{\\gamma-1}{2}M\_{1n}^2} {\\gamma M\_{1n}^2-\\frac{\\gamma-1}{2}} \\\] \\quad (2.45)$
+%[text:table]{"ignoreHeader":true}
+%[text] | $M\_{2n} = 0.903$ |
+%[text] | --- |
+%[text:table]
+%[text] The downstream Mach \#, $M\_2$:
+%[text] $\\\[ M\_2=\\frac{M\_{2n}}{\\sin(\\beta-\\theta)}= 2.14\\\]$
+%[text] Apply the stagnation-pressure ratio relation:
+%[text] $\\\[ \\frac{p\_{0,2}}{p\_{0,1}} =\\frac{p\_2}{p\_1} \\left( \\frac{1+\\frac{\\gamma-1}{2}M\_2^2} {1+\\frac{\\gamma-1}{2}M\_1^2} \\right)^{\\gamma/(\\gamma-1)} =0.998 \\\]$
 %%
 %[text] ## Problem 3. Oblique Shock Waves - Linear Theory
 %[text] ### Problem Statement
