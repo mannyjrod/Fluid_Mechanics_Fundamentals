@@ -81,14 +81,52 @@ fprintf('Strong shock angle = %.2f deg\n', betaStrong); %[output:354969cb]
 %[text] | $M\_{2n} = 0.903$ |
 %[text] | --- |
 %[text:table]
-%[text] 
+%[text] The downstream Mach \#, $M\_2$:
+%[text] $\\\[ M\_2=\\frac{M\_{2n}}{\\sin(\\beta-\\theta)} = 2.14\\\]$
+%[text] - Note that the flow remains supersonic past the wave. \
+%[text] Apply the stagnation-pressure ratio relation:
+%[text] $\\\[ \\frac{p\_{0,2}}{p\_{0,1}} =\\frac{p\_2}{p\_1} \\left( \\frac{1+\\frac{\\gamma-1}{2}M\_2^2} {1+\\frac{\\gamma-1}{2}M\_1^2} \\right)^{\\gamma/(\\gamma-1)} =0.998 \\\]$
+%[text] - \[**For derivation of this stagnation-pressure ratio relation see your Compressible Fluid Mechanics notes, pp. 68 - 75**\] \
+%[text:table]{"ignoreHeader":true}
+%[text] | $\\Delta p\_0 = -0.044\~p\_1$ |
+%[text] | --- |
+%[text:table]
+%[text] This is the total pressure change across the weak oblique shock, in terms of the upstream static pressure; the stagnation pressure drops as expected. 
 %%
 %[text] ## Problem 3. Oblique Shock Waves - Linear Theory
 %[text] ### Problem Statement
-%[text] Using linear theory, determine the pressure increase and the wave angle due to the turn in Problem (2).
+%[text] Using linear theory (small-perturbation theory), determine the pressure increase and the wave angle due to the turn in Problem (2).
 %%
 %[text] ### Analysis
-%[text] \[*pending*\]
+%[text] #### Pressure Increase
+%[text] Start with the pressure coefficient on the surface, which is related to the local surface slope $\\theta(x)$ by the relation for linearized, two-dimensional, supersonic flow \[1\]:
+%[text] $\\\[ C\_p=\\frac{2\\theta}{\\sqrt{M\_1^2-1}} \\\]$    (8.38)
+%[text] - \[**For derivation of this pressure coefficient relation see your Compressible Fluid Mechanics notes, pp. 78 - 82**\] \
+%[text] The pressure coefficient as defined by Roshko (p. 206),
+%[text] $\\\[ C\_p = \\frac{p\_2 -p\_1} {\\frac12 \\rho\_1 U^2} = \\frac{2} {\\gamma M\_1^2} \\frac{p\_2 - p\_1} {p\_1}\\\]$    (2.40)
+%[text] Combining these expressions \[(8.38) and (2.40)\] gives the pressure rise due to the small compression turn:
+%[text] $\\\[ \\frac{p\_2-p\_1}{p\_1} =\\frac{\\gamma M\_1^2\\theta}{\\sqrt{M\_1^2-1}} =\\frac{1.4(2.3)^2(0.069813)}{\\sqrt{(2.3)^2-1}} =0.2496 \\\]$
+%[text:table]{"ignoreHeader":true}
+%[text] | $\\rightarrow \\frac{p\_2}{p\_1} = 1.2496$ |
+%[text] | --- |
+%[text:table]
+%%
+%[text] #### Wave Angle
+%[text] In linear theory, disturbances propagate along Mach lines set by the uniform upstream flow \[1, p. 213\]. Therefore, the predicted wave angle equals the upstream Mach angle:
+%[text] $\\\[ \\beta\_{\\text{linear}}=\\mu\_1 =\\sin^{-1}\\left(\\frac{1}{M\_1}\\right) =\\sin^{-1}\\left(\\frac{1}{2.3}\\right) \\\]$
+%[text:table]{"ignoreHeader":true}
+%[text] | $\\\[ \\beta\_{\\text{linear}}=25.77^\\circ} \\\]$ |
+%[text] | --- |
+%[text:table]
+%%
+%[text] #### Comparison: Exact Theory v. Linear Theory
+%[text:table]
+%[text] | **Quantity** | **Linear theory** | **Exact weak-shock theory** |
+%[text] | --- | --- | --- |
+%[text] | Pressure ratio $\\(p\_2/p\_1\\)$ | $\\(1.2496\\)$ | $\\(1.2753\\)$ |
+%[text] | Wave angle $\\(\\beta\\)$ | $\\(25.77^\\circ\\)$ | $\\(28.91^\\circ\\)$ |
+%[text:table]
+%[text] -  \
 %%
 %[text] ## References
 %[text] \[1\] Liepmann, H. W., & Roshko, A. (2001). *Elements of Gasdynamics*. Dover Publications. (Original work published 1957)
