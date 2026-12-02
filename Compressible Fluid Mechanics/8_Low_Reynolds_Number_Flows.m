@@ -14,11 +14,12 @@ clear % Clears workspace
 clc % Clears command window
 close all % Closes all figures
 %%
-%[text] ## Problem 1. Low Reynolds Number Flow
+%[text] ## Problem 1. Turbulence \[pending\]
 %[text] ### Problem Statement
-%[text] Watch the movie "Low Reynolds Number Flow" \[3\]. Write one paragraph describing the most surprising aspect of the movie to you.
+%[text] Watch the movie "Turbulence" \[3\]. Write one paragraph explaining your answer to the question posed near the end of the movie.
 %%
 %[text] ### Statement
+%[text] \[pending\]
 %[text] What I found most interesting was how clearly the glycerine experiment demonstrated kinematic reversibility. After four turns of the inner cylinder, the dye stretched into a thin streak and appeared to have mixed throughout the fluid. Four turns in the opposite direction brought it almost back to its original shape. With inertia negligible, reversing the cylinder reversed the velocity field, so fluid parcels retraced their paths. The slight blur that remained made the distinction between advection and diffusion visible. Reversing the flow undid the stretching produced by advection, while molecular diffusion had already spread some of the dye across the streak.
 %%
 %[text] ## Problem 2. Stokes Drag - Water Droplet Settling Speed
@@ -56,46 +57,36 @@ imshow('droplet-sedimentation.png') %[output:0c1ab077]
 %[text] $W \\sim d^3$ while $F\_D \\sim d$
 %[text] - A droplets effective weight scales with $d^3$ and the drag only scales with $d$. \
 %%
-%[text] ## Problem 3. Finite Wing Aerodynamics
+%[text] ## Problem 3. Particle Relaxation Time
 %[text] ### Problem Statement
-%[text] An aircraft of wingspan $b$ flies through air of density $\\rho$ at speed $U$, generating lift force $L$.  
-%[text] <u>Objective</u>: What is the maximum upwash speed outboard of the vortices? Assume that the resulting wingtip vortices have diameter $d$.
-imshow('wingtip-vortex-upwash.png')
+%[text] Calculate the inertial response time $\\tau\_p$ of the droplet in Problem (2).
 %%
 %[text] ### Analysis
-%[text] 1\. Use lift to find the vortex circulation
-%[text] Model the wing and its wake as a horseshoe vortex \[4\].
-imshow('Aircraft_wing_lift_distribution_Horseshoe_vortex.png')
-%[text] Top-view:
-imshow('horseshoe-vortex.png')
-%[text] The bound horseshoe vortex spans the wing, and the two trailing vortices have equal circulation magnitude $\\Gamma$ and opposite rotation.
-%[text] In this model, the Kutta-Joukowsky theorem states \[5\]:
-%[text] $\\\[ L = \\int\_{-b/2}^{b/2} \\rho\_\\infty V\_\\infty \\Gamma\\,dy = \\rho\_\\infty V\_\\infty \\Gamma b \\\]$
-%[text] Circulation for modeling lift due to a horseshoe vortex, is therefore:
-%[text] $\\\[ \\Gamma=\\frac{L}{\\rho\_\\infty V\_\\infty b} \\\]$
-%%
-%[text] 2\. Add the velocities induced by both vortices
-%[text] Note: Why are they "added"? At every point evaluated, both vortices induce motion in the same parcel of air. - It's one continuous vortex filament.
-%[text] The horseshoe vortex is the idealized model that connects the two trailing legs through a bound vortex running across the wing.
-%[text] Now the question becomes, what is the tangential speed that each vortex induces? -- To answer this, we apply the Biot-Savart law:
-%[text] $\\\[ \\mathbf{u}\_{\\mathrm{\\theta}}(\\mathbf{r}) = \\frac{\\Gamma}{4\\pi} \\int\_{\\text{filament}} \\frac{d\\vec{\\ell}\\times\\vec{r}}{|\\mathbf{r}|^3} \\\]$
-%[text] Performing the calculus gives:
-%[text] $\\\[\\mathbf{u}\_{\\mathrm{\\theta}}(\\mathbf{r}) = \\frac{\\Gamma}{2\\pi r} \\\]$
-%[text] Looking at the cross-section of the wake, at a distance $r$ from its center, we are $b + r$ from the left vortex. The right vortex induces **upwash**, while the left vortex induces weaker **downwash** there. Taking upward as positive,
-%[text] $\\\[ u(r)=\\frac{\\Gamma}{2\\pi} \\left(\\frac{1}{r}-\\frac{1}{b+r}\\right), \\qquad r\\geq \\frac d2 \\\]$
-%[text] The maximum upwash occurs at **the outer edge of the vortex core**, where $\\(r=d/2\\)$:
+%[text] 1\. Define the droplet's velocity change with time.
+%[text] In Problem 2:
+%[text] $\\frac{du}{dt} = 0$, and solves for the terminal speed $u = U$, where drag balances weight minus buoyancy.
+%[text] Now, $\\frac{du}{dt} \\neq 0$, while the droplet's velocity adjusts.
+%[text] $\\frac{du}{dt} = \\frac{U - u}{\\tau\_p}$
+%[text] - This shows why the droplet accelerates fastest at release; the gap between $U$ and $u$ is largest then. \
+%[text] From Problem 2, the terminal speed $\\(U\\)$ satisfies $\\(W-F\_B=3\\pi\\mu\_a d\\,U\\)$. Substituting gives
+%[text] $\\\[ \\frac{du}{dt}=\\frac{U-u}{\\tau},$
 %[text:table]{"ignoreHeader":true}
-%[text] | $\\\[ u\_{\\max} =\\frac{L}{\\pi\\rho U b\\,d}\\, \\frac{b}{b+d/2} \\qquad \\text{upward} \\\]$ |
+%[text] | $\\tau=\\frac{m}{3\\pi\\mu\_a d} \\\]$ |
 %[text] | --- |
 %[text:table]
-%[text] 
+%%
+%[text] 2\. Calculate the time constant
+%[text] Using \\(m=\\rho\_w\\pi d^3/6\\) and the same air viscosity as in Problem 2,
+%[text:table]{"ignoreHeader":true}
+%[text] | $\\\[ \\tau=\\frac{\\rho\_w d^2}{18\\mu\_a} =0.310\\ \\mathrm{ms} \\\]$ |
+%[text] | --- |
+%[text:table]
+%[text] This is the value of the droplet's inertial response time; the characteristic time scale for a particle to adjust its velocity to changes in the surrounding fluid. It measures how strongly particle inertia resists rapid acceleration caused by fluid drag.
 %%
 %[text] ## References
 %[text] \[1\] Liepmann, H. W., & Roshko, A. (2001). *Elements of Gasdynamics*. Dover Publications. (Original work published 1957)
 %[text] \[2\] Cengel, Y. (2018). *Fluid Mechanics: Fundamentals and Applications* (4th ed.). New York: McGraw-Hill.
-%[text] \[3\] YouTube '[7. Low-Reynolds-Number Flows](https://www.youtube.com/watch?v=51-6QCJTAjU)'.
-%[text] \[4\] Horseshoe vortex. (2025, January 28). In *Wikipedia*. [https://en.wikipedia.org/w/index.php?title=Horseshoe\_vortex&oldid=1272313017](https://en.wikipedia.org/w/index.php?title=Horseshoe_vortex&oldid=1272313017)
-%[text] \[5\] *Single horseshoe vortex wing model* \[Lecture notes\]. (2002). MIT OpenCourseWare. [https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/a305e52b95b387b2cbd98e633faa5a29\_16100lectre32\_cj.pdf](https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/a305e52b95b387b2cbd98e633faa5a29_16100lectre32_cj.pdf?utm_source=chatgpt.com)
+%[text] \[3\] YouTube '[11. Turbulence](https://www.youtube.com/watch?v=1_oyqLOqwnI)'.
 
 %[appendix]{"version":"1.0"}
 %---

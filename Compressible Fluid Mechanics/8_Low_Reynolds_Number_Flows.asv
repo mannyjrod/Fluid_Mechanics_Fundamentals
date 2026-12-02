@@ -56,14 +56,24 @@ imshow('droplet-sedimentation.png') %[output:0c1ab077]
 %[text] $W \\sim d^3$ while $F\_D \\sim d$
 %[text] - A droplets effective weight scales with $d^3$ and the drag only scales with $d$. \
 %%
-%[text] ## Problem 3. Finite Wing Aerodynamics
+%[text] ## Problem 3. Particle Relaxation Time
 %[text] ### Problem Statement
-%[text] An aircraft of wingspan $b$ flies through air of density $\\rho$ at speed $U$, generating lift force $L$.  
-%[text] <u>Objective</u>: What is the maximum upwash speed outboard of the vortices? Assume that the resulting wingtip vortices have diameter $d$.
-imshow('wingtip-vortex-upwash.png')
+%[text] Calculate the inertial response time $\\tau\_p$ of the droplet in Problem (2).
 %%
 %[text] ### Analysis
-%[text] 1\. Use lift to find the vortex circulation
+%[text] 1\. Define the droplet's velocity change with time.
+%[text] In Problem 2:
+%[text] $\\frac{du}{dt} = 0$, and solves for the terminal speed $u = U$, where drag balances weight minus buoyancy.
+%[text] Now, $\\frac{du}{dt} \\neq 0$, while the droplet's velocity adjusts.
+%[text] $\\frac{du}{dt} = \\frac{U - u}{\\tau\_p}$
+%[text] - This shows why the droplet accelerates fastest at release; the gap between $U$ and $u$ is largest then. \
+%[text] From Problem 2, the terminal speed $\\(U\\)$ satisfies $\\(W-F\_B=3\\pi\\mu\_a d\\,U\\)$. Substituting gives
+%[text] $\\\[ \\frac{du}{dt}=\\frac{U-u}{\\tau},$
+%[text:table]{"ignoreHeader":true}
+%[text] | $\\tau=\\frac{m}{3\\pi\\mu\_a d} \\\]$ |
+%[text] | --- |
+%[text:table]
+%[text] 
 %[text] Model the wing and its wake as a horseshoe vortex \[4\].
 imshow('Aircraft_wing_lift_distribution_Horseshoe_vortex.png')
 %[text] Top-view:
